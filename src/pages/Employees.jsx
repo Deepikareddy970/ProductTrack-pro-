@@ -20,7 +20,7 @@ function Employees() {
   const fetchEmployees = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5001/api/employees"
+        "https://producttrack-backend-5wd3.onrender.com/api/employees"
       );
 
       setEmployees(res.data);
@@ -37,7 +37,7 @@ function Employees() {
 
     try {
       await axios.post(
-        "http://localhost:5001/api/employees",
+        "https://producttrack-backend-5wd3.onrender.com/api/employees",
         {
           name,
           role,
@@ -66,7 +66,7 @@ function Employees() {
 
     try {
       await axios.delete(
-        `http://localhost:5001/api/employees/${id}`
+        `https://producttrack-backend-5wd3.onrender.com/api/employees/${id}`
       );
 
       alert("Employee Deleted Successfully");

@@ -20,7 +20,7 @@ function Production() {
   const fetchProduction = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5001/api/production"
+        "https://producttrack-backend-5wd3.onrender.com/api/production"
       );
 
       setProduction(res.data);
@@ -37,7 +37,7 @@ function Production() {
 
     try {
       await axios.post(
-        "http://localhost:5001/api/production",
+        "https://producttrack-backend-5wd3.onrender.com/api/production",
         {
           productName,
           quantity,
@@ -67,7 +67,7 @@ function Production() {
 
     try {
       await axios.delete(
-        `http://localhost:5001/api/production/${id}`
+        `https://producttrack-backend-5wd3.onrender.com/api/production/${id}`
       );
 
       fetchProduction();

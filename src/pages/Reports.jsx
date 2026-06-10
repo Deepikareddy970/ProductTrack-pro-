@@ -32,7 +32,7 @@ function Reports() {
   const fetchReport = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5001/api/reports/dashboard"
+        "https://producttrack-backend-5wd3.onrender.com/api/reports/dashboard"
       );
 
       setReport(res.data);

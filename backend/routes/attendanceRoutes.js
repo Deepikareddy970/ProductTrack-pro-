@@ -31,6 +31,7 @@ router.post("/", async (req, res) => {
           req.body.employeeName,
         status: req.body.status,
         date: req.body.date,
+        time: req.body.time,
       });
 
     res.status(201).json(attendance);

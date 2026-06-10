@@ -19,7 +19,7 @@ function Attendance() {
   const fetchAttendance = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5001/api/attendance"
+        "https://producttrack-backend-5wd3.onrender.com/api/attendance"
       );
 
       setAttendance(res.data);
@@ -36,11 +36,12 @@ function Attendance() {
 
     try {
       await axios.post(
-        "http://localhost:5001/api/attendance",
+        "https://producttrack-backend-5wd3.onrender.com/api/attendance",
         {
           employeeName,
           status,
-          date: new Date().toLocaleDateString(),
+          date: new Date().toLocaleDateString("en-GB"),
+          time: new Date().toLocaleTimeString(),
         }
       );
 
@@ -64,7 +65,7 @@ function Attendance() {
 
     try {
       await axios.delete(
-        `http://localhost:5001/api/attendance/${id}`
+        `https://producttrack-backend-5wd3.onrender.com/api/attendance/${id}`
       );
 
       fetchAttendance();
@@ -215,6 +216,7 @@ function Attendance() {
               <th className="p-3">Employee</th>
               <th className="p-3">Status</th>
               <th className="p-3">Date</th>
+              <th className="p-3">Time</th>
 
               {!isManager && (
                 <th className="p-3">Action</th>
@@ -229,7 +231,7 @@ function Attendance() {
             {attendance.length === 0 ? (
               <tr>
                 <td
-                  colSpan={isManager ? "3" : "4"}
+                  colSpan={isManager ? "4" : "5"}
                   className="text-center p-5"
                 >
                   No Attendance Records Found
@@ -252,6 +254,10 @@ function Attendance() {
 
                   <td className="p-3">
                     {record.date}
+                  </td>
+
+                  <td className="p-3">
+                    {record.time}
                   </td>
 
                   {!isManager && (
